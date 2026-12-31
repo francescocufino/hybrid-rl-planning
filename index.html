@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Hybrid RL and Planning for Whole-Body Manipulation</title>
 <meta name="description" content="A robot arm that learns only the contact-rich part of a pushing task, and plans the contact-free motions.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -63,7 +63,7 @@
   <div class="steps">
     <article class="step is-rl">
       <p class="mode">RL mode</p>
-      <figure><video data-loop controls muted loop playsinline preload="metadata" poster="media/evaluate.jpg" src="media/evaluate.mp4" aria-label="The arm is on the wrong side of the box and its score is close to zero"></video></figure>
+      <figure><video data-loop controls muted loop playsinline preload="metadata" poster="media/evaluate_full.jpg" src="media/evaluate_full.mp4" aria-label="The arm is on the wrong side of the box and its score is close to zero"></video></figure>
       <div class="text">
         <h3>Score the current state</h3>
         <p>The evaluator <span class="m">f</span> scores the current state <span class="m"><b>s</b></span>. In this case, the score is below the threshold, <span class="m">f(<b>s</b>) &lt; <span class="bar">σ</span></span>: the policy is unlikely to succeed from here, and the mode switches to PLAN.</p>
@@ -71,7 +71,7 @@
     </article>
     <article class="step is-plan">
       <p class="mode">PLAN mode</p>
-      <figure><video data-loop controls muted loop playsinline preload="metadata" poster="media/plan.jpg" src="media/plan.mp4" aria-label="Candidate arm configurations appear, coloured by score, then the arm moves around the box to the best one"></video></figure>
+      <figure><video data-loop controls muted loop playsinline preload="metadata" poster="media/plan_full.jpg" src="media/plan_full.mp4" aria-label="Candidate arm configurations appear, coloured by score, then the arm moves around the box to the best one"></video></figure>
       <div class="text">
         <h3>Find the best configuration and go there</h3>
         <p>The sampler selects the candidate configuration with the highest score, <span class="m"><b>q</b><sup class="star">*</sup></span>. In this case, it is on the other side of the box, and the planner moves the arm there without contact.</p>
@@ -79,7 +79,7 @@
     </article>
     <article class="step is-rl">
       <p class="mode">RL mode</p>
-      <figure><video data-loop controls muted loop playsinline preload="metadata" poster="media/push.jpg" src="media/push.mp4" aria-label="The arm pushes the box to the goal"></video></figure>
+      <figure><video data-loop controls muted loop playsinline preload="metadata" poster="media/push_full.jpg" src="media/push_full.mp4" aria-label="The arm pushes the box to the goal"></video></figure>
       <div class="text">
         <h3>Complete the task</h3>
         <p>Once the arm is in <span class="m"><b>q</b><sup class="star">*</sup></span>, the mode switches back to RL. In this case, the policy completes the task without further switches.</p>
@@ -91,7 +91,7 @@
 <section class="wrap moved">
   <h2>What if the object is moved?</h2>
   <p class="lead">A person moves the cylinder during the push. The score drops, the planner brings the arm to the highest&#8209;scoring configuration, and the policy completes the task.</p>
-  <figure><video data-loop controls muted loop playsinline preload="metadata" poster="media/replan.jpg" src="media/replan.mp4" aria-label="A person moves the cylinder, the arm goes around it and pushes it to the goal"></video></figure>
+  <figure><video data-loop controls muted loop playsinline preload="metadata" poster="media/replan_full.jpg" src="media/replan_full.mp4" aria-label="A person moves the cylinder, the arm goes around it and pushes it to the goal"></video></figure>
   <p class="note">Qualitative demonstration.</p>
 </section>
 
@@ -135,6 +135,6 @@
   <p>Contact: <a href="mailto:francesco.cufino@gmail.com">francesco.cufino@gmail.com</a></p>
   <p class="note">Presented at the 8th UK Robot Manipulation Workshop, London, 7 January 2027. Poster D1&#8209;P14.</p>
 </footer>
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>
