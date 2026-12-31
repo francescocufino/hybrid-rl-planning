@@ -3,22 +3,138 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- keeps the page out of search engines while the paper is under review: remove this line afterwards -->
 <meta name="robots" content="noindex, nofollow">
 <title>Hybrid RL and Planning for Whole-Body Manipulation</title>
-<style>
-body{margin:0;min-height:100vh;min-height:100svh;display:grid;align-content:center;background:#1c2026;color:#eef1f4;font:400 1.15rem/1.6 system-ui,sans-serif}
-main{width:min(100% - 2.5rem,40rem);margin:3rem auto}
-h1{font-size:clamp(1.7rem,1.2rem + 2.4vw,2.6rem);line-height:1.15;margin:0 0 1.5rem;text-wrap:balance}
-p{margin:0 0 1rem}
-.soft{color:#b3bcc7}
-a{color:inherit;text-underline-offset:.2em}
-</style>
+<meta name="description" content="A robot arm that learns only the contact-rich part of a pushing task, and plans the contact-free motions.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<header class="hero">
+  <div class="hero-film"><video data-loop muted loop playsinline preload="metadata" poster="media/hero.jpg" src="media/hero.mp4" aria-label="The robot arm pushes a box to the goal using its whole body"></video></div>
+  <div class="wrap hero-text">
+    <h1>Hybrid Reinforcement Learning and Planning <br class="wide">for Whole&#8209;Body Contact&#8209;rich Manipulation</h1>
+    <p class="authors">Francesco Cufino<sup>1,2</sup>, Marina Y. Aoyama<sup>1</sup>, João Moura<sup>1</sup>, Sethu Vijayakumar<sup>1</sup></p>
+    <p class="affil"><span><sup>1</sup>The University of Edinburgh, UK</span> <span><sup>2</sup>PRISMA Lab, University of Naples Federico II, Italy</span></p>
+    <p class="links"><a class="btn" href="https://arxiv.org/abs/2612.45315">Paper (arXiv)</a><a class="btn quiet" href="#video">Video</a><a class="btn quiet" href="poster.pdf" download="poster.pdf">Poster</a></p>
+  </div>
+</header>
+
 <main>
-<h1>Hybrid Reinforcement Learning and Planning for Whole&#8209;Body Contact&#8209;rich Manipulation</h1>
-<p>This page is not available yet. Videos and results will be online soon.</p>
-<p class="soft">Contact: <a href="mailto:francesco.cufino@gmail.com">francesco.cufino@gmail.com</a></p>
+<section class="wrap prose">
+  <h2>Not every part of a manipulation task needs to be learned</h2>
+  <p>Whole-body contacts are difficult to reason about explicitly, so we use <b class="rl">reinforcement learning</b> (RL). But under a sparse reward, RL rarely discovers the contact-free motions around the object. Instead of guiding this exploration through dense rewards, demonstrations or engineered resets, designed again for every task, we remove it, and leave those motions to a <b class="plan">motion planner</b>.</p>
+</section>
+
+<section class="wrap learn">
+  <h2>What we learn</h2>
+  <div class="pair">
+    <div>
+      <h3>The policy</h3>
+      <svg viewBox="-80 22 520 258" role="img" aria-label="Top view: the straight arm lies next to the object, on the side opposite to the goal, and rotates to push the object towards the goal">
+      <defs><marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e69f00"/></marker><marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#eef1f4"/></marker></defs>
+      <rect x="314" y="189" width="52" height="52" rx="4" fill="#5a6470"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M340 215L210 215L90 215L28 215" stroke="#e69f00" stroke-width="24" opacity="1"/><circle cx="340" cy="215" r="3.5" fill="#1c2026"/><circle cx="210" cy="215" r="3.5" fill="#1c2026"/><circle cx="90" cy="215" r="3.5" fill="#1c2026"/>
+      <path d="M-4 192A346 346 0 0 1 16 97" stroke="#e69f00" stroke-width="4" marker-end="url(#ao)"/>
+      <path d="M190 155L298 125" stroke="#eef1f4" stroke-width="3" marker-end="url(#aw)"/></g>
+      <circle cx="150" cy="165" r="30" fill="#aeb6c0"/><g fill="#eef1f4" font-size="20" text-anchor="middle"><text x="150" y="122">object</text><circle cx="340" cy="112" r="34" fill="none" stroke="#35c795" stroke-width="3" stroke-dasharray="7 6"/><text x="340" y="66">goal</text></g>
+    </svg>
+      <p>It learns only the contact-rich phase, with a sparse reward. Training starts from a single nominal configuration, close to contact and from which the arm can push the object towards the goal.</p>
+    </div>
+    <div>
+      <h3>The evaluator</h3>
+      <svg viewBox="0 4 580 306" role="img" aria-label="Top view: several arm configurations around the same object. Several different ones behind the object have a high score, the others a low score">
+      <defs><linearGradient id="sc"><stop offset="0" stop-color="#8b929c"/><stop offset=".25" stop-color="#8b929c"/><stop offset=".26" stop-color="#f3cfe2"/><stop offset="1" stop-color="#c2408f"/></linearGradient></defs>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M340 215L423 115L309 77L277 23" stroke="#8b929c" stroke-width="13" opacity="0.6"/><path d="M340 215L351 85L459 32L513 63" stroke="#8b929c" stroke-width="13" opacity="0.6"/><path d="M340 215L288 96L187 31L157 85" stroke="#8b929c" stroke-width="13" opacity="0.6"/><path d="M340 215L422 114L512 193L532 251" stroke="#8b929c" stroke-width="13" opacity="0.6"/><path d="M340 215L467 242L463 122L414 84" stroke="#8b929c" stroke-width="13" opacity="0.6"/><path d="M340 215L240 132L338 63L397 83" stroke="#8b929c" stroke-width="13" opacity="0.6"/><path d="M340 215L214 183L167 294L106 283" stroke="#eec0d9" stroke-width="13" opacity="0.95"/><path d="M340 215L248 123L128 118L96 65" stroke="#d880b4" stroke-width="13" opacity="0.95"/><path d="M340 215L213 243L97 212L64 264" stroke="#c64e97" stroke-width="13" opacity="0.95"/><path d="M340 215L235 138L167 237L120 198" stroke="#c2408f" stroke-width="13" opacity="0.95"/></g>
+      <rect x="314" y="189" width="52" height="52" rx="4" fill="#5a6470"/><circle cx="340" cy="215" r="5" fill="#1c2026"/>
+      <circle cx="150" cy="165" r="30" fill="#aeb6c0"/><g fill="#eef1f4" font-size="22" text-anchor="middle"><circle cx="340" cy="112" r="34" fill="none" stroke="#35c795" stroke-width="3" stroke-dasharray="7 6"/><text x="340" y="66">goal</text></g>
+      <rect x="392" y="282" width="110" height="12" fill="url(#sc)"/><g fill="#eef1f4" font-size="20"><text x="382" y="295" text-anchor="end">low score</text><text x="512" y="295">high</text></g>
+    </svg>
+      <p>Once the policy is trained, we run it from many configurations. From these rollouts, the evaluator learns to score how conducive a state is to task success.</p>
+    </div>
+  </div>
+  <p class="note schem">Schematic drawings, illustrative scores.</p>
+  <p class="recap">At runtime, three modules work together: the <b class="rl">RL policy</b> handles the contact&#8209;rich phase, the <b class="plan">planner</b> the contact-free motions, and the <b class="critic">external critic</b>, made of the evaluator and a sampler, decides when to switch and where to go.</p>
+</section>
+
+<section class="wrap runtime">
+  <h2>Runtime algorithm pipeline</h2>
+  <p class="lead">The evaluator scores the state at every step in RL mode, and the mode changes whenever the score drops below the threshold. This is one trial on the real robot.</p>
+  <div class="steps">
+    <article class="step is-rl">
+      <p class="mode">RL mode</p>
+      <figure><video data-loop muted loop playsinline preload="none" poster="media/evaluate.jpg" src="media/evaluate.mp4" aria-label="The arm is on the wrong side of the box and its score is close to zero"></video></figure>
+      <div class="text">
+        <h3>Score the current state</h3>
+        <p>The evaluator <span class="m">f</span> scores the current state <span class="m"><b>s</b></span>. In this case, the score is below the threshold, <span class="m">f(<b>s</b>) &lt; <span class="bar">σ</span></span>: the policy is unlikely to succeed from here, and the mode switches to PLAN.</p>
+      </div>
+    </article>
+    <article class="step is-plan">
+      <p class="mode">PLAN mode</p>
+      <figure><video data-loop muted loop playsinline preload="none" poster="media/plan.jpg" src="media/plan.mp4" aria-label="Candidate arm configurations appear, coloured by score, then the arm moves around the box to the best one"></video></figure>
+      <div class="text">
+        <h3>Find the best configuration and go there</h3>
+        <p>The sampler selects the candidate configuration with the highest score, <span class="m"><b>q</b><sup class="star">*</sup></span>. In this case, it is on the other side of the box, and the planner moves the arm there without contact.</p>
+      </div>
+    </article>
+    <article class="step is-rl">
+      <p class="mode">RL mode</p>
+      <figure><video data-loop muted loop playsinline preload="none" poster="media/push.jpg" src="media/push.mp4" aria-label="The arm pushes the box to the goal"></video></figure>
+      <div class="text">
+        <h3>Complete the task</h3>
+        <p>Once the arm is in <span class="m"><b>q</b><sup class="star">*</sup></span>, the mode switches back to RL. In this case, the policy completes the task without further switches.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="wrap moved">
+  <h2>What if the object is moved?</h2>
+  <p class="lead">A person moves the cylinder during the push. The score drops, the planner brings the arm to the highest&#8209;scoring configuration, and the policy completes the task.</p>
+  <figure><video data-loop muted loop playsinline preload="none" poster="media/replan.jpg" src="media/replan.mp4" aria-label="A person moves the cylinder, the arm goes around it and pushes it to the goal"></video></figure>
+  <p class="note">Qualitative demonstration.</p>
+</section>
+
+<section class="wrap results">
+  <h2>Faster and more reliable training</h2>
+  <p class="lead">Training runs that reach a 90% success rate within the same budget, three runs per task.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><td></td><th scope="col"><span class="ico cyl"></span>Cylinder</th><th scope="col"><span class="ico box"></span>Box</th><th scope="col">Time to 90%</th></tr></thead>
+    <tbody>
+      <tr class="ours"><th scope="row">Ours</th><td data-n="3"></td><td data-n="3"></td><td>9.5 h cylinder, 9.1 h box<small>median of three runs</small></td></tr>
+      <tr class="pure"><th scope="row">Pure RL</th><td data-n="0"></td><td data-n="1"></td><td>13.7 h box<small>the only run that reached it</small></td></tr>
+      <tr class="omni"><th scope="row">OmniReset<small>Yin et al., 2026</small></th><td data-n="0"></td><td data-n="0"></td><td>Not reached</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Success rate of the RL policy alone, on its own training initial conditions.</p>
+
+  <div class="full">
+    <div><p class="big">9 of 10</p><p>trials succeed on the real robot with the cylinder.</p></div>
+    <div><p class="big">94.9% and 94.1%</p><p>success in simulation on the cylinder and the box, from arbitrary initial configurations. Median of three runs.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="video">
+  <h2>Full video</h2>
+  <video class="film" controls playsinline preload="none" poster="media/video.jpg" src="media/video.mp4"></video>
+</section>
 </main>
+
+<footer class="wrap">
+  <div>
+    <h2>Authors</h2>
+    <ul>
+      <li>Francesco Cufino<small>The University of Edinburgh; PRISMA Lab, University of Naples Federico II</small></li>
+      <li>Marina Y. Aoyama<small>The University of Edinburgh</small></li>
+      <li>João Moura<small>The University of Edinburgh</small></li>
+      <li>Sethu Vijayakumar<small>The University of Edinburgh</small></li>
+    </ul>
+  </div>
+  <p>Contact: <a href="mailto:francesco.cufino@gmail.com">francesco.cufino@gmail.com</a></p>
+  <p class="note">Presented at the 8th UK Robot Manipulation Workshop, London, 7 January 2027. Poster D1&#8209;P14.</p>
+</footer>
+<script src="script.js"></script>
 </body>
 </html>
